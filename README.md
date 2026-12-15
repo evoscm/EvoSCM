@@ -8,13 +8,13 @@
 
 ## 📝 Abstract
 
-Scientific discovery depends on the ability to form hypotheses, test them through experiments, and revise them when evidence disagrees. Existing LLM agents support this process by improving their reasoning or actions, but their scientific beliefs are often scattered across free-form reasoning and difficult to update coherently. This makes it difficult to identify what failed, what should change, and whether revisions remain consistent with prior evidence. We introduce EvoSCM, which represents scientific beliefs as a population of structural causal model (SCM) hypotheses that can be tested and revised across experiments. EvoSCM formulates scientific discovery as a closed loop in which causal hypotheses guide experimentation and experimental outcomes drive causal model evolution. Competing SCM hypotheses make falsifiable predictions and guide discriminative experiments that separate alternative explanations. When observations contradict these predictions, EvoSCM distills discrepancies into correction rules identifying which aspects of the hypotheses fail to explain the evidence. These rules guide revisions to causal dependencies, latent factors, mechanisms, and parameters. Revised hypotheses are validated against accumulated evidence and carried forward to guide subsequent experiments, allowing scientific beliefs to evolve cumulatively. We evaluate EvoSCM across physics, chemistry and materials, and biology. It consistently outperforms baseline agents and existing evolution methods, yielding more accurate explanations and predictions with more effective use of experimental budgets. The evolved SCMs also transfer across base models, suggesting reusable scientific knowledge beyond any single model's reasoning process.
+Scientific discovery depends on the ability to form hypotheses, test them through experiments, and revise them when evidence disagrees. Existing LLM agents support this process by improving their reasoning or actions, but their scientific beliefs are often scattered across free-form reasoning and difficult to update coherently. This makes it difficult to identify what failed, what should change, and whether revisions remain consistent with prior evidence. We introduce EvoSCM, a framework that maintains scientific beliefs as a persistent population of structural causal model (SCM) hypotheses and evolves them through experimentation. Competing SCM hypotheses make falsifiable predictions and guide discriminative experiments that separate alternative explanations. When observations contradict these predictions, EvoSCM distills discrepancies into correction rules, identifying which aspects of the hypotheses fail to explain the evidence. These rules guide revisions to causal dependencies, latent factors, mechanisms, and parameters. Revised hypotheses are validated against accumulated evidence and carried forward to guide subsequent experiments, allowing scientific beliefs to evolve cumulatively. We evaluate EvoSCM across physics, chemistry and materials, and biology. It consistently outperforms baseline agents and existing evolution methods, yielding more accurate explanations and predictions with more effective use of experimental budgets. The evolved SCMs also transfer across base models, indicating reusable scientific knowledge beyond any single model's reasoning process.
 
 ## 🧠 Method Overview
 
-![Figure 2: EvoSCM overview](assets/figures/method.webp)
+![EvoSCM alternates between SCM-guided experiments and hypothesis revision using the resulting evidence](assets/figures/method.webp)
 
-**Figure 2: Overview of EvoSCM.** EvoSCM maintains a population of competing SCM hypotheses and evolves it through a closed discovery loop: (1) *Causal Experiment Design:* the agent abductively interprets accumulated evidence, selects discriminative interventions, and commits to falsifiable predictions tested through experimentation; (2) *SCM Hypothesis Revision:* prediction–observation discrepancies are inductively distilled into correction rules that guide targeted revisions to causal structure and mechanisms, while revised hypotheses are deductively validated against accumulated evidence and structural consistency to form the next-round population.
+**Overview of EvoSCM.** EvoSCM maintains a population of competing SCM hypotheses and evolves it through a closed discovery loop: (1) *SCM-Guided Experiment*: the agent abductively interprets accumulated evidence, selects discriminative interventions, and commits to falsifiable predictions tested through experimentation; (2) *SCM Hypothesis Revision*: prediction–observation discrepancies are inductively distilled into correction rules that guide targeted revisions to causal structure and mechanisms, while revised hypotheses are deductively validated against accumulated evidence and structural consistency to form the next-round population.
 
 ## ⚙️ Installation and API Configuration
 
@@ -107,25 +107,27 @@ The release uses the N-body backend. World definitions and reference answers bel
 
 1. EvoSCM achieves efficient scientific discovery and evolves reusable scientific knowledge that transfers across base models.
 
-![Figure 1: Discovery and transfer](assets/figures/first_image.webp)
+![Discovery and transfer](assets/figures/first_image.webp)
 
-**Figure 1: Discovery performance and transferability of EvoSCM on DiscoverPhysics.** (a) *Faster Convergence & Lower Error:* EvoSCM achieves lower prediction error while requiring fewer experimental episodes than the baseline agent. (b) *Cross-Model Transferability:* evolved SCMs can be transferred directly across different base models.
+**Discovery performance and transferability of EvoSCM on DiscoverPhysics.** (a) *Faster Convergence & Lower Error:* EvoSCM achieves lower prediction error while requiring fewer experimental episodes than the baseline agent. (b) *Cross-Model Transferability:* evolved SCMs can be transferred directly across different base models.
 
 2. EvoSCM uses scientific beliefs to guide informative experiments and experimental evidence to revise those beliefs more effectively.
 
-![Figure 3: Experimentation and belief revision](assets/figures/analysis1.webp)
+![Experimentation and belief revision](assets/figures/analysis1.webp)
 
-**Figure 3: Experimentation and belief revision analysis on DiscoverPhysics.** (a) *Experiment Informativeness:* EvoSCM designs experiments with higher information scores. The score peaks early when the hypothesis population is most diverse and declines as competing hypotheses converge, leaving less disagreement to exploit. (b) *Scientific Belief Revision:* EvoSCM achieves consistently larger posterior entropy reductions, confirming more effective belief revision.
+**Experimentation and belief revision analysis on DiscoverPhysics.** (a) *Experiment Informativeness:* EvoSCM designs experiments with higher information scores. The score peaks early when the hypothesis population is most diverse and declines as competing hypotheses converge, leaving less disagreement to exploit. (b) *Scientific Belief Revision:* EvoSCM achieves consistently larger posterior entropy reductions, confirming more effective belief revision.
 
 3. EvoSCM evolves scientific hypotheses through physically meaningful intermediate states, rather than merely refining parameters.
 
-![Figure 4: Yukawa SCM evolution](assets/figures/analysis2.webp)
+![Three Yukawa hypotheses showing the addition of screening and a finite core alongside the ground-truth law](assets/figures/scm_evolution.webp)
 
-**Figure 4: SCM hypothesis evolution on the Yukawa world in DiscoverPhysics.** EvoSCM progressively recovers the 2D Yukawa ground-truth law through physically meaningful intermediate states, rather than merely fitting parameters along a smooth refinement path. (1) *Round 9:* the agent starts from an embryonic Coulomb-like hypothesis (**a**<sub>t</sub> ∝ 1/r<sub>t</sub>); (2) *Round 30:* a revision introduces a screening factor S<sub>t</sub> = K<sub>1</sub>(r<sub>t</sub>/λ)/(2πλ), coinciding with the Yukawa screening mechanism, resolving intermediate-range overprediction; (3) *Round 59:* a further revision introduces a softened distance ρ<sub>t</sub> = √(r<sub>t</sub><sup>2</sup> + ε<sup>2</sup>), coinciding with the finite core model, resolving residual short-range discrepancies.
+**SCM hypothesis evolution on the Yukawa world in DiscoverPhysics.** EvoSCM progressively recovers the 2D Yukawa ground-truth law through physically meaningful intermediate states, rather than merely fitting parameters along a smooth refinement path. (1) *Round 9*: the agent starts from an embryonic Coulomb-like hypothesis <strong>a</strong><sub>t</sub> ∝ 1/r<sub>t</sub> (MSE = 1.562 × 10<sup>−2</sup>); (2) *Round 30*: a revision introduces a screening factor S<sub>t</sub> = K<sub>1</sub>(r<sub>t</sub>/λ)/(2πλ), coinciding with the Yukawa screening mechanism, resolving intermediate-range overprediction (MSE = 1.319 × 10<sup>−4</sup>); (3) *Round 59*: a further revision introduces a softened distance ρ<sub>t</sub> = √(r<sub>t</sub><sup>2</sup> + ε<sup>2</sup>), coinciding with the finite core model, resolving residual short-range discrepancies (MSE = 1.879 × 10<sup>−15</sup>).
 
-## ⚖️ License
+4. EvoSCM traces systematic prediction errors to a missing screening mechanism, incorporates it into the SCM, and validates the revised model at unseen radii.
 
-The implementation is distributed under the [MIT License](LICENSE). The simulator and discovery infrastructure build on [DiscoverPhysics](https://github.com/SampsonML/DiscoverPhysics).
+<p align="center"><img src="assets/figures/yukawa_screening.webp" width="700" alt="Radius interventions reveal a changing decay slope, motivating a screened field and new predictions at unseen radii" /></p>
+
+**Case study: EvoSCM introduces the Yukawa screening mechanism.** Interventions on r<sub>t</sub> show that no competing SCM fits all observations. Abduction infers a latent screened field; induction finds that the rising local slope matches the 2D screened Helmholtz Green function K<sub>1</sub>, therefore revision inserts S<sub>t</sub> and λ. Deduction confirms the revised SCM at unseen radii.
 
 <a id="citation"></a>
 
@@ -141,3 +143,11 @@ If our work helps your research, please consider citing our paper, thanks. The f
   year={2026}
 }
 ```
+
+## 🙏 Acknowledgements
+
+The simulator and discovery infrastructure build on [DiscoverPhysics](https://github.com/SampsonML/DiscoverPhysics).
+
+## ⚖️ License
+
+The implementation is distributed under the [MIT License](LICENSE).
