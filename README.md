@@ -1,4 +1,4 @@
-# EvoSCM: Scientific Belief Revision Through Causal Model Evolution and Experimentation
+# <img src="assets/figures/evoscm-icon.svg" width="26" height="26" alt="" /> EvoSCM: Scientific Belief Revision Through Causal Model Evolution and Experimentation
 
 [![Project Page](https://img.shields.io/badge/%F0%9F%8C%90_Project-Page-0F766E.svg)](https://evoscm.github.io/)
 [![arXiv](https://img.shields.io/badge/arXiv-2609.01526-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2609.01526)
@@ -125,7 +125,7 @@ The release uses the N-body backend. World definitions and reference answers bel
 
 4. EvoSCM traces systematic prediction errors to a missing screening mechanism, incorporates it into the SCM, and validates the revised model at unseen radii.
 
-<p align="center"><img src="assets/figures/yukawa_screening.webp" width="700" alt="Radius interventions reveal a changing decay slope, motivating a screened field and new predictions at unseen radii" /></p>
+<p align="center"><img src="assets/figures/yukawa_screening.webp" width="630" alt="Radius interventions reveal a changing decay slope, motivating a screened field and new predictions at unseen radii" /></p>
 
 **Case study: EvoSCM introduces the Yukawa screening mechanism.** Interventions on r<sub>t</sub> show that no competing SCM fits all observations. Abduction infers a latent screened field; induction finds that the rising local slope matches the 2D screened Helmholtz Green function K<sub>1</sub>, therefore revision inserts S<sub>t</sub> and λ. Deduction confirms the revised SCM at unseen radii.
 
